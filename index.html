@@ -1154,8 +1154,55 @@
             // Прокручиваем к началу страницы
             window.scrollTo({ top: 0, behavior: 'smooth' });
             
+            // Скрываем мобильное меню при переходе на другую страницу
+            if (window.innerWidth <= 768) {
+                const nav = document.getElementById('main-nav');
+                nav.classList.remove('active');
+                document.getElementById('menu-icon').className = 'fas fa-bars';
+            }
+            
             currentPage = pageId;
         }
+
+        // Функция переключения мобильного меню
+        function toggleMobileMenu() {
+            const nav = document.getElementById('main-nav');
+            const menuIcon = document.getElementById('menu-icon');
+            
+            nav.classList.toggle('active');
+            
+            if (nav.classList.contains('active')) {
+                menuIcon.className = 'fas fa-times';
+            } else {
+                menuIcon.className = 'fas fa-bars';
+            }
+        }
+
+        // Скрытие мобильного меню при изменении размера экрана
+        window.addEventListener('resize', function() {
+            const nav = document.getElementById('main-nav');
+            const menuIcon = document.getElementById('menu-icon');
+            
+            if (window.innerWidth > 768) {
+                nav.classList.remove('active');
+                nav.style.display = '';
+                menuIcon.className = 'fas fa-bars';
+            }
+        });
+
+        // Скрытие меню при клике вне его
+        document.addEventListener('click', function(event) {
+            const nav = document.getElementById('main-nav');
+            const menuBtn = document.querySelector('.mobile-menu-btn');
+            const header = document.querySelector('header');
+            
+            if (window.innerWidth <= 768 && 
+                !header.contains(event.target) && 
+                nav.classList.contains('active')) {
+                nav.classList.remove('active');
+                document.getElementById('menu-icon').className = 'fas fa-bars';
+            }
+        });
 
         // Функция обновления хлебных крошек
         function updateBreadcrumbs(pageId) {
